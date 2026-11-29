@@ -98,34 +98,34 @@ h1 span,h2 span{color:var(--mut)}
 
 /* the product board: the run, the pull request, the merge queue */
 .board{grid-column:1/-1;margin:20px -24px 0;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.7);border-radius:var(--r);overflow:hidden;font-size:14px;box-shadow:0 40px 80px -50px rgba(18,18,18,.35)}
-.bh{display:flex;justify-content:space-between;align-items:center;gap:12px;height:52px;padding:0 18px;border-bottom:1px solid var(--line);font:400 13px/1 var(--mono)}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:12px;height:44px;padding:0 16px;border-bottom:1px solid var(--line);font:400 13px/1 var(--mono)}
 .bh .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fb26a;margin-right:8px}
 .tag{color:var(--sub);margin-left:8px;font-family:var(--mono);font-size:.9em}
-.bb{display:grid;grid-template-columns:300px 1fr 372px}
-.bb>div{padding:16px 18px 18px;min-width:0}
+.bb{display:grid;grid-template-columns:clamp(256px,24vw,300px) minmax(0,1fr) clamp(272px,28vw,372px)}
+.bb>div{padding:14px 16px 16px;min-width:0}
 .bb>div+div{border-left:1px solid var(--line)}
-.cap{font:400 12.5px/1 var(--mono);margin-bottom:14px}
-.lane{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:8px;transition:background .3s}
+.cap{font:400 12.5px/1 var(--mono);margin-bottom:12px}
+.lanes{display:grid;gap:3px;align-content:start}
+.lane{position:relative;display:flex;gap:12px;align-items:flex-start;padding:7px 10px;border-radius:8px;transition:background .3s}
 .lane>div{flex:1;min-width:0}
 .lane b{flex:none;width:24px;height:24px;border-radius:5px;background:var(--ink);color:#fff;font:500 12px/24px var(--mono);text-align:center;transition:background .3s,color .3s}
 .lane p{font:500 14px/1.2 var(--sans);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.lane span{display:block;font:400 12px/1.4 var(--mono);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane span{display:block;font:400 11.5px/1.4 var(--mono);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* each lane says where it is: waiting, working (yellow, bar filling), done */
 .run .lane p::after{content:"done";font:400 11px/1 var(--mono);color:var(--sub)}
 .run .lane.wait p::after{content:"waiting";color:var(--mut)}
 .run .lane.on p::after{content:"working";color:var(--ink)}
-.lane .bar{display:none;height:2px;margin-top:8px;background:var(--line);border-radius:1px;overflow:hidden}
+.lane .bar{display:none;position:absolute;left:46px;right:10px;bottom:1px;height:2px;background:var(--line);border-radius:1px;overflow:hidden}
 .run .lane .bar{display:block}
 .lane .bar::after{content:"";display:block;height:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,1))}
 .lane.on{background:var(--chip)}.lane.on b{background:var(--acc);color:#17150f}
 .lane.wait b{background:var(--chip);color:var(--sub)}.lane.wait span{color:var(--mut)}
 /* the scorer's meter: ready for review at 80, stops after 95 twice */
-.score{margin:10px 10px 0;padding-top:14px;border-top:1px solid var(--line)}
-.score .cap{margin-bottom:10px}
-.sc{display:flex;align-items:baseline;gap:10px}
-.sc b{font:500 26px/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums;min-width:2.4em}
-.sc span{font:400 12px/1.3 var(--mono);color:var(--sub);white-space:nowrap}
-.meter{position:relative;height:6px;margin-top:10px;border-radius:3px;background:var(--line)}
+.score{margin:8px 10px 0;padding-top:12px;border-top:1px solid var(--line)}
+.sc{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:400 12px/1 var(--mono);white-space:nowrap}
+.sc b{font:500 28px/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.st{margin-top:6px;font:400 12px/1.3 var(--mono);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meter{position:relative;height:6px;margin-top:8px;border-radius:3px;background:var(--line)}
 .meter i{position:absolute;inset:0;border-radius:3px;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,.96))}
 .meter u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--acc)}
 .ticks{position:relative;height:16px;margin-top:5px;font:400 10.5px/16px var(--mono);color:var(--sub)}
@@ -137,10 +137,10 @@ h1 span,h2 span{color:var(--mut)}
 .msg.a{background:var(--chip)}
 .msg.z{margin-left:auto;background:var(--ink);color:#fff;width:max-content}
 .ok{display:block;margin-top:12px;padding:10px 12px;border:1px dashed var(--merged);border-radius:6px;font:500 12px/1.3 var(--mono);color:var(--merged)}
-.qr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.qr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
 .qr>span{min-width:0}
 .qr b{display:block;font:500 13px/1.3 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qr small{font:400 11.5px/1.5 var(--mono);color:var(--sub)}
+.qr small{display:block;font:400 11px/1.5 var(--mono);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qr em{font:500 11px/1 var(--mono);font-style:normal;padding:5px 7px;border:1px solid var(--line);border-radius:4px;flex:none}
 a.qr:hover b{text-decoration:underline;text-underline-offset:3px}
 /* driven by the run's clock: pieces wait out of sight, then land */
@@ -150,17 +150,17 @@ a.qr:hover b{text-decoration:underline;text-underline-offset:3px}
 .ok.land{animation:land .6s cubic-bezier(.2,.7,.2,1)}
 .run .qr.new{overflow:hidden;max-height:64px;transition:max-height .6s cubic-bezier(.2,.7,.2,1),opacity .5s,padding .6s}
 .run .qr.new.hid{transform:none}
-@media (min-width:1100px){.run .qr.new.hid{max-height:0;padding-block:0;border-top-color:transparent}}
+@media (min-width:1000px){.run .qr.new.hid{max-height:0;padding-block:0;border-top-color:transparent}}
 .qr.new.land em{animation:tagin 2.2s}
 .bf{display:none;border-top:1px solid var(--line)}
 .run .bf{display:block}
-.log{display:flex;flex-direction:column;justify-content:flex-end;height:70px;padding:12px 18px 0;overflow:hidden;font:400 12px/18px var(--mono);color:var(--sub)}
+.log{display:flex;flex-direction:column;justify-content:flex-end;height:46px;padding:10px 16px 0;overflow:hidden;font:400 12px/18px var(--mono);color:var(--sub)}
 .log p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .log b{display:inline-block;width:16ch;font-weight:500;color:var(--ink)}
 .playing .log p:last-child::after{content:"";display:inline-block;width:7px;height:13px;margin-left:3px;vertical-align:-2px;background:var(--ink);animation:blink 1s steps(2) infinite}
-.ctl{display:flex;align-items:center;gap:16px;padding:12px 18px 14px}
-.pp{font:500 12px/1 var(--mono);height:30px;min-width:74px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
-.track{position:relative;flex:1;display:grid;height:30px;cursor:pointer}
+.ctl{display:flex;align-items:center;gap:14px;padding:10px 16px 12px}
+.pp{font:500 12px/1 var(--mono);height:28px;min-width:74px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+.track{position:relative;flex:1;display:grid;height:28px;cursor:pointer}
 .track::before,.track i{content:"";position:absolute;left:0;top:5px;width:100%;height:2px;background:var(--line)}
 .track i{background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0))}
 .track span{padding:14px 0 0 6px;border-left:1px solid var(--line);font:400 11px/1 var(--mono);color:var(--mut);transition:color .3s}
@@ -301,8 +301,6 @@ h2 span{display:block}
   .eyebrow{margin-bottom:-8px}.cta{margin-top:0}
   h1{font-size:clamp(40px,7.4vw,62px)}
   .board{margin:8px 0 0}
-  .bb{grid-template-columns:minmax(0,1fr)}
-  .bb>div+div{border-left:0;border-top:1px solid var(--line)}
   .strip{grid-template-columns:1fr;gap:22px}
   .chs{grid-template-columns:1fr}
   .proof{grid-template-columns:1fr 1fr}.proof>div{grid-column:1/-1}
@@ -313,7 +311,16 @@ h2 span{display:block}
   .close .pic img{position:static;height:auto;width:100%}
   .close>.wrap{order:-1;height:auto;width:100%;padding:56px var(--pad) 28px}
 }
+@media (max-width:999px){
+  .bb{grid-template-columns:256px minmax(0,1fr)}
+  .bb>.queue{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px}
+  .queue .cap,.queue .sum{grid-column:1/-1}
+  .queue .qr.new{order:1}.queue .sum{order:2}
+}
 @media (max-width:719px){
+  .bb{grid-template-columns:minmax(0,1fr)}
+  .bb>div+div{border-left:0;border-top:1px solid var(--line)}
+  .bb>.queue{display:block}
   :root{--pad:20px}
   body{font-size:16px}
   .head .w{display:none}
@@ -414,14 +421,14 @@ h2 span{display:block}
       <div class="bh"><span><i class="live"></i>The run<span class="tag">sample</span></span><span class="ver">superhuman v0.6.10</span></div>
       <div class="bb">
         <div class="lanes">
-          <div class="lane"><b>1</b><div><p>issue-selector</p><span>ranked 14 issues, skipped 9</span><i class="bar"></i></div></div>
+          <div class="lane"><b>1</b><div><p>issue-selector</p><span>ranked 14, skipped 9</span><i class="bar"></i></div></div>
           <div class="lane"><b>2</b><div><p>repo-profiler</p><span>read 20 merged PRs</span><i class="bar"></i></div></div>
-          <div class="lane"><b>3</b><div><p>planner</p><span>3 steps, 1 file, tests first</span><i class="bar"></i></div></div>
+          <div class="lane"><b>3</b><div><p>planner</p><span>3 steps, tests first</span><i class="bar"></i></div></div>
           <div class="lane"><b>4</b><div><p>builder</p><span>tests pass, lint clean</span><i class="bar"></i></div></div>
           <div class="lane"><b>5</b><div><p>scorer</p><span>scored 96%, target 95%</span><i class="bar"></i></div></div>
           <div class="score">
-            <p class="cap">Its own review<span class="tag">sample</span></p>
-            <div class="sc"><b>96%</b><span>95% twice, so it stops</span></div>
+            <div class="sc"><b>96%</b><span>self-review<span class="tag">sample</span></span></div>
+            <p class="st">95% twice, so it stops</p>
             <div class="meter" aria-hidden="true"><i></i><u style="left:80%"></u><u style="left:95%"></u></div>
             <p class="ticks" aria-hidden="true"><span style="left:80%">80 ready</span><span style="left:95%">95</span></p>
           </div>
@@ -436,11 +443,10 @@ h2 span{display:block}
         </div>
         <div class="queue">
           <p class="cap">Merged<span class="tag">real, dates in UTC</span></p>
-          <a class="qr new" href="https://github.com/ClickHouse/ClickHouse/pull/106916"><span><b>Common: mask sensitive data on Exception::addMessage</b><small>ClickHouse/ClickHouse #106916 · 18 Jul</small></span><em>Merged</em></a>
-          <a class="qr" href="https://github.com/huggingface/transformers/pull/45611"><span><b>Raise clear error for `problem_type=&quot;single_label_classification&quot;` with `num_labels=1`</b><small>huggingface/transformers #45611 · 24 Apr</small></span><em>Merged</em></a>
-          <a class="qr" href="https://github.com/mitmproxy/mitmproxy/pull/8326"><span><b>proxy: bracket IPv6 literals in upstream CONNECT authority</b><small>mitmproxy/mitmproxy #8326 · 17 Jul</small></span><em>Merged</em></a>
-          <a class="qr" href="https://github.com/oxc-project/oxc/pull/23015"><span><b>fix(linter/jsx-a11y): no-redundant-roles attribute-aware implicit roles for `&lt;input&gt;`, skip ancestor-conditional elements</b><small>oxc-project/oxc #23015 · 11 Jun</small></span><em>Merged</em></a>
-          <a class="qr" href="https://github.com/mlflow/mlflow/pull/23488"><span><b>Support optimizing chat-type prompts in `optimize_prompts`</b><small>mlflow/mlflow #23488 · 12 Aug</small></span><em>Merged</em></a>
+          <a class="qr new" href="https://github.com/ClickHouse/ClickHouse/pull/106916"><span><b>Common: mask sensitive data on Exception::addMessage</b><small>18 Jul · ClickHouse/ClickHouse #106916</small></span><em>Merged</em></a>
+          <a class="qr" href="https://github.com/huggingface/transformers/pull/45611"><span><b>Raise clear error for `problem_type=&quot;single_label_classification&quot;` with `num_labels=1`</b><small>24 Apr · huggingface/transformers #45611</small></span><em>Merged</em></a>
+          <a class="qr" href="https://github.com/mitmproxy/mitmproxy/pull/8326"><span><b>proxy: bracket IPv6 literals in upstream CONNECT authority</b><small>17 Jul · mitmproxy/mitmproxy #8326</small></span><em>Merged</em></a>
+          <a class="qr" href="https://github.com/oxc-project/oxc/pull/23015"><span><b>fix(linter/jsx-a11y): no-redundant-roles attribute-aware implicit roles for `&lt;input&gt;`, skip ancestor-conditional elements</b><small>11 Jun · oxc-project/oxc #23015</small></span><em>Merged</em></a>
           <div class="sum"><b data-n="merged" data-count>121</b><span>pull requests merged by maintainers in <span data-n="repos">48</span> projects</span></div>
         </div>
       </div>
@@ -783,7 +789,7 @@ h2 span{display:block}
   var lanes = all(".lane"), names = lanes.map(function (l) { return l.querySelector("p").textContent; });
   var DONE = lanes.map(function (l) { return l.querySelector("span").textContent; });
   var ROLE = ["finds an unclaimed issue", "learns the house style", "plans the smallest fix", "writes the fix, runs CI", "grades the pull request"];
-  var DOING = ["ranking open issues", "reading merged PRs", "writing the plan", "writing the fix", "scoring the pull request"];
+  var DOING = ["ranking open issues", "reading merged PRs", "writing the plan", "writing the fix", "scoring the PR"];
   var LOG = [
     [200, 0, "skipped 9: already taken, docs-only, or under a day old"],
     [1050, 0, "picked one a maintainer confirmed, with nobody assigned"],
@@ -798,7 +804,7 @@ h2 span{display:block}
     [10250, 4, "pass 3: 96%. 95% twice, stopping"],
     [11200, -1, "the run ends here. the maintainer decides"]
   ];
-  var pct = q(".sc b"), status = q(".sc span"), meter = q(".meter i"), log = q(".log"), btn = q(".pp"), track = q(".track");
+  var pct = q(".sc b"), status = q(".st"), meter = q(".meter i"), log = q(".log"), btn = q(".pp"), track = q(".track");
   var fill = track.querySelector("i"), marks = [].slice.call(track.querySelectorAll("span"));
   var desc = q(".msg.a"), review = q(".msg.z"), ok = q(".ok"), row = q(".qr.new"), okText = ok.textContent;
   track.style.gridTemplateColumns = PH.map(function (p) { return (p[2] - p[1]) + "fr"; }).join(" ");
@@ -815,7 +821,7 @@ h2 span{display:block}
   }
   var logKey = "";
   function drawLog(t) {
-    var seen = LOG.filter(function (l) { return l[0] <= t; }).slice(-3), last = seen[seen.length - 1];
+    var seen = LOG.filter(function (l) { return l[0] <= t; }).slice(-2), last = seen[seen.length - 1];
     var typed = last ? Math.floor((t - last[0]) / 14) : 0, key = seen.length + ":" + (last ? last[0] : 0) + ":" + Math.min(typed, last ? last[2].length : 0);
     if (key === logKey) return;
     logKey = key; log.textContent = "";
