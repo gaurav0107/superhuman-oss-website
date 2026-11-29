@@ -105,10 +105,32 @@ h1 span,h2 span{color:var(--mut)}
 .bb>div{padding:16px 18px 18px;min-width:0}
 .bb>div+div{border-left:1px solid var(--line)}
 .cap{font:400 12.5px/1 var(--mono);margin-bottom:14px}
-.lane{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:8px}
-.lane b{flex:none;width:24px;height:24px;border-radius:5px;background:var(--ink);color:#fff;font:500 12px/24px var(--mono);text-align:center}
-.lane p{font:500 14px/1.2 var(--sans)}
-.lane span{font:400 12px/1.4 var(--mono);color:var(--sub)}
+.lane{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:8px;transition:background .3s}
+.lane>div{flex:1;min-width:0}
+.lane b{flex:none;width:24px;height:24px;border-radius:5px;background:var(--ink);color:#fff;font:500 12px/24px var(--mono);text-align:center;transition:background .3s,color .3s}
+.lane p{font:500 14px/1.2 var(--sans);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lane span{display:block;font:400 12px/1.4 var(--mono);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* each lane says where it is: waiting, working (yellow, bar filling), done */
+.run .lane p::after{content:"done";font:400 11px/1 var(--mono);color:var(--sub)}
+.run .lane.wait p::after{content:"waiting";color:var(--mut)}
+.run .lane.on p::after{content:"working";color:var(--ink)}
+.lane .bar{display:none;height:2px;margin-top:8px;background:var(--line);border-radius:1px;overflow:hidden}
+.run .lane .bar{display:block}
+.lane .bar::after{content:"";display:block;height:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,1))}
+.lane.on{background:var(--chip)}.lane.on b{background:var(--acc);color:#17150f}
+.lane.wait b{background:var(--chip);color:var(--sub)}.lane.wait span{color:var(--mut)}
+/* the scorer's meter: ready for review at 80, stops after 95 twice */
+.score{margin:10px 10px 0;padding-top:14px;border-top:1px solid var(--line)}
+.score .cap{margin-bottom:10px}
+.sc{display:flex;align-items:baseline;gap:10px}
+.sc b{font:500 26px/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums;min-width:2.4em}
+.sc span{font:400 12px/1.3 var(--mono);color:var(--sub);white-space:nowrap}
+.meter{position:relative;height:6px;margin-top:10px;border-radius:3px;background:var(--line)}
+.meter i{position:absolute;inset:0;border-radius:3px;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,.96))}
+.meter u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--acc)}
+.ticks{position:relative;height:16px;margin-top:5px;font:400 10.5px/16px var(--mono);color:var(--sub)}
+.ticks span{position:absolute;transform:translateX(-100%);white-space:nowrap}
+.ticks span+span{transform:none;padding-left:4px}
 .pr .t{font:500 16px/1.3 var(--sans)}
 .pr .m{font:400 12px/1.4 var(--mono);color:var(--sub);margin:8px 0 14px}
 .msg{padding:11px 13px;border-radius:8px;font-size:13.5px;line-height:1.45;max-width:86%;margin-bottom:8px}
@@ -121,6 +143,28 @@ h1 span,h2 span{color:var(--mut)}
 .qr small{font:400 11.5px/1.5 var(--mono);color:var(--sub)}
 .qr em{font:500 11px/1 var(--mono);font-style:normal;padding:5px 7px;border:1px solid var(--line);border-radius:4px;flex:none}
 a.qr:hover b{text-decoration:underline;text-underline-offset:3px}
+/* driven by the run's clock: pieces wait out of sight, then land */
+.run .msg,.run .ok{transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1),color .4s,border-color .4s}
+.run .hid{opacity:0;transform:translateY(10px);pointer-events:none}
+.ok.pend{border-color:var(--line);color:var(--sub)}
+.ok.land{animation:land .6s cubic-bezier(.2,.7,.2,1)}
+.run .qr.new{overflow:hidden;max-height:64px;transition:max-height .6s cubic-bezier(.2,.7,.2,1),opacity .5s,padding .6s}
+.run .qr.new.hid{transform:none}
+@media (min-width:1100px){.run .qr.new.hid{max-height:0;padding-block:0;border-top-color:transparent}}
+.qr.new.land em{animation:tagin 2.2s}
+.bf{display:none;border-top:1px solid var(--line)}
+.run .bf{display:block}
+.log{display:flex;flex-direction:column;justify-content:flex-end;height:70px;padding:12px 18px 0;overflow:hidden;font:400 12px/18px var(--mono);color:var(--sub)}
+.log p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log b{display:inline-block;width:16ch;font-weight:500;color:var(--ink)}
+.playing .log p:last-child::after{content:"";display:inline-block;width:7px;height:13px;margin-left:3px;vertical-align:-2px;background:var(--ink);animation:blink 1s steps(2) infinite}
+.ctl{display:flex;align-items:center;gap:16px;padding:12px 18px 14px}
+.pp{font:500 12px/1 var(--mono);height:30px;min-width:74px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+.track{position:relative;flex:1;display:grid;height:30px;cursor:pointer}
+.track::before,.track i{content:"";position:absolute;left:0;top:5px;width:100%;height:2px;background:var(--line)}
+.track i{background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.track span{padding:14px 0 0 6px;border-left:1px solid var(--line);font:400 11px/1 var(--mono);color:var(--mut);transition:color .3s}
+.track span.cur{color:var(--ink)}
 .sum{display:flex;gap:14px;align-items:center;margin-top:10px;padding:12px 14px;border-radius:8px;background:var(--chip)}
 .sum b{font:500 34px/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .sum span{font:400 12px/1.35 var(--mono)}
@@ -226,19 +270,14 @@ h2 span{display:block}
   .lead-col{animation-delay:.12s}.cta{animation-delay:.24s}
   .board{animation:rise 1s .4s cubic-bezier(.2,.7,.2,1) both}
   .art i{animation:drift 26s ease-in-out infinite alternate}
-  .lane{animation:lanebg 10s both}
-  .lane b{animation:laneb 10s both}
-  .lane:nth-child(2),.lane:nth-child(2) b{animation-delay:1.3s}
-  .lane:nth-child(3),.lane:nth-child(3) b{animation-delay:2.6s}.lane:nth-child(4),.lane:nth-child(4) b{animation-delay:3.9s}
-  .lane:nth-child(5),.lane:nth-child(5) b{animation-delay:5.2s}
-  .msg.a{animation:rise .6s 2.8s both}.msg.z{animation:rise .6s 5.4s both}.ok{animation:rise .6s 6.8s both}
   .live{animation:pulse 1.6s ease-in-out infinite}
+  .run:not(.playing) .live{animation:none;background:var(--mut)}
   .names{animation:marq 34s linear infinite}
 }
 @keyframes rise{from{opacity:0;transform:translateY(22px)}}
 @keyframes drift{from{transform:scale(1.07) translate(1.2%,0)}to{transform:scale(1) translate(-1.2%,-1%)}}
-@keyframes lanebg{0%{background:transparent}1%,12%{background:var(--chip)}14%,100%{background:transparent}}
-@keyframes laneb{0%{background:var(--chip);color:var(--sub)}1%,12%{background:var(--acc);color:#17150f}14%,100%{background:var(--ink);color:#fff}}
+@keyframes land{from{opacity:.3;transform:scale(1.04)}}
+@keyframes tagin{0%,60%{background:var(--acc);border-color:var(--acc);color:#17150f}}
 @keyframes pulse{50%{opacity:.35}}
 @keyframes marq{to{transform:translateX(-50%)}}
 @keyframes type{0%,8%{width:0}55%,92%{width:89ch}100%{width:0}}
@@ -286,7 +325,7 @@ h2 span{display:block}
   .use li{grid-template-columns:1fr}.cmds{justify-items:start}
   .ch h3{font-size:34px}
   .dark .wrap{padding:56px var(--pad) 64px}
-  .bh,.lanes,.queue .cap,.queue .qr{display:none}
+  .bh,.lanes,.bf,.run .bf,.queue .cap,.queue .qr{display:none}
   .queue .sum{margin-top:0}
   .msg{max-width:100%}
 }
@@ -375,11 +414,17 @@ h2 span{display:block}
       <div class="bh"><span><i class="live"></i>The run<span class="tag">sample</span></span><span class="ver">superhuman v0.6.10</span></div>
       <div class="bb">
         <div class="lanes">
-          <div class="lane"><b>1</b><div><p>issue-selector</p><span>ranked 14 open issues, skipped 9</span></div></div>
-          <div class="lane"><b>2</b><div><p>repo-profiler</p><span>read 20 merged PRs for house style</span></div></div>
-          <div class="lane"><b>3</b><div><p>planner</p><span>3 steps, 1 file, tests first</span></div></div>
-          <div class="lane"><b>4</b><div><p>builder</p><span>tests pass locally, lint clean</span></div></div>
-          <div class="lane"><b>5</b><div><p>scorer</p><span>merge probability, target 95%</span></div></div>
+          <div class="lane"><b>1</b><div><p>issue-selector</p><span>ranked 14 issues, skipped 9</span><i class="bar"></i></div></div>
+          <div class="lane"><b>2</b><div><p>repo-profiler</p><span>read 20 merged PRs</span><i class="bar"></i></div></div>
+          <div class="lane"><b>3</b><div><p>planner</p><span>3 steps, 1 file, tests first</span><i class="bar"></i></div></div>
+          <div class="lane"><b>4</b><div><p>builder</p><span>tests pass, lint clean</span><i class="bar"></i></div></div>
+          <div class="lane"><b>5</b><div><p>scorer</p><span>scored 96%, target 95%</span><i class="bar"></i></div></div>
+          <div class="score">
+            <p class="cap">Its own review<span class="tag">sample</span></p>
+            <div class="sc"><b>96%</b><span>95% twice, so it stops</span></div>
+            <div class="meter" aria-hidden="true"><i></i><u style="left:80%"></u><u style="left:95%"></u></div>
+            <p class="ticks" aria-hidden="true"><span style="left:80%">80 ready</span><span style="left:95%">95</span></p>
+          </div>
         </div>
         <div class="pr">
           <p class="cap">Agent → maintainer<span class="tag">a real pull request</span></p>
@@ -391,11 +436,19 @@ h2 span{display:block}
         </div>
         <div class="queue">
           <p class="cap">Merged<span class="tag">real, dates in UTC</span></p>
+          <a class="qr new" href="https://github.com/ClickHouse/ClickHouse/pull/106916"><span><b>Common: mask sensitive data on Exception::addMessage</b><small>ClickHouse/ClickHouse #106916 · 18 Jul</small></span><em>Merged</em></a>
           <a class="qr" href="https://github.com/huggingface/transformers/pull/45611"><span><b>Raise clear error for `problem_type=&quot;single_label_classification&quot;` with `num_labels=1`</b><small>huggingface/transformers #45611 · 24 Apr</small></span><em>Merged</em></a>
           <a class="qr" href="https://github.com/mitmproxy/mitmproxy/pull/8326"><span><b>proxy: bracket IPv6 literals in upstream CONNECT authority</b><small>mitmproxy/mitmproxy #8326 · 17 Jul</small></span><em>Merged</em></a>
           <a class="qr" href="https://github.com/oxc-project/oxc/pull/23015"><span><b>fix(linter/jsx-a11y): no-redundant-roles attribute-aware implicit roles for `&lt;input&gt;`, skip ancestor-conditional elements</b><small>oxc-project/oxc #23015 · 11 Jun</small></span><em>Merged</em></a>
           <a class="qr" href="https://github.com/mlflow/mlflow/pull/23488"><span><b>Support optimizing chat-type prompts in `optimize_prompts`</b><small>mlflow/mlflow #23488 · 12 Aug</small></span><em>Merged</em></a>
           <div class="sum"><b data-n="merged" data-count>121</b><span>pull requests merged by maintainers in <span data-n="repos">48</span> projects</span></div>
+        </div>
+      </div>
+      <div class="bf">
+        <div class="log" aria-hidden="true"></div>
+        <div class="ctl">
+          <button class="pp" type="button">Pause</button>
+          <div class="track" aria-hidden="true"><i></i><span>pick</span><span>study</span><span>plan</span><span>build</span><span>score</span><span>review</span></div>
         </div>
       </div>
     </div>
@@ -706,6 +759,114 @@ h2 span{display:block}
     })
     .catch(function () {})
     .then(countUp);
+})();
+</script>
+
+<script>
+/* the sample run: one clock draws the whole board, so it can pause, replay and jump to any point.
+   Without this script, on phones, or with reduced motion, the board simply shows its finished state. */
+(function () {
+  var board = document.querySelector(".board");
+  if (!board || !window.requestAnimationFrame || !window.matchMedia) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(min-width: 720px)").matches) return;
+  function q(s) { return board.querySelector(s); }
+  function all(s) { return [].slice.call(board.querySelectorAll(s)); }
+  function txt(el, s) { if (el.textContent !== s) el.textContent = s; }
+  function cls(el, name, on) { el.classList.toggle(name, !!on); }
+  function unit(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function ease(x) { x = unit(x); return 1 - Math.pow(1 - x, 3); }
+
+  /* phases, in milliseconds on the clock */
+  var PH = [["pick", 0, 1900], ["study", 1900, 3700], ["plan", 3700, 4900], ["build", 4900, 6700], ["score", 6700, 11000], ["review", 11000, 14600]];
+  var END = 14600, FIX = [8300, 9200];
+  var AT = { desc: 6100, wait: 11200, review: 12800, merged: 13700, row: 13900 };
+  var lanes = all(".lane"), names = lanes.map(function (l) { return l.querySelector("p").textContent; });
+  var DONE = lanes.map(function (l) { return l.querySelector("span").textContent; });
+  var ROLE = ["finds an unclaimed issue", "learns the house style", "plans the smallest fix", "writes the fix, runs CI", "grades the pull request"];
+  var DOING = ["ranking open issues", "reading merged PRs", "writing the plan", "writing the fix", "scoring the pull request"];
+  var LOG = [
+    [200, 0, "skipped 9: already taken, docs-only, or under a day old"],
+    [1050, 0, "picked one a maintainer confirmed, with nobody assigned"],
+    [2000, 1, "20 merged PRs read: commit style, PR template, test layout"],
+    [2900, 1, "CI commands found and allowlisted"],
+    [3800, 2, "plan: 3 steps, 1 file, failing test first"],
+    [5000, 3, "test fails first, then passes. lint clean"],
+    [5900, 3, "draft pull request opened from your fork"],
+    [6800, 4, "pass 1: 74%. weakest: test coverage"],
+    [8350, 3, "added the missing edge-case test"],
+    [9300, 4, "pass 2: 95%. draft marked ready for review"],
+    [10250, 4, "pass 3: 96%. 95% twice, stopping"],
+    [11200, -1, "the run ends here. the maintainer decides"]
+  ];
+  var pct = q(".sc b"), status = q(".sc span"), meter = q(".meter i"), log = q(".log"), btn = q(".pp"), track = q(".track");
+  var fill = track.querySelector("i"), marks = [].slice.call(track.querySelectorAll("span"));
+  var desc = q(".msg.a"), review = q(".msg.z"), ok = q(".ok"), row = q(".qr.new"), okText = ok.textContent;
+  track.style.gridTemplateColumns = PH.map(function (p) { return (p[2] - p[1]) + "fr"; }).join(" ");
+
+  function score(t) {
+    if (t < 6800) return 0;
+    if (t < 9300) return 74 * ease((t - 6800) / 1100);
+    if (t < 10250) return 74 + 21 * ease((t - 9300) / 700);
+    return 95 + ease((t - 10250) / 550);
+  }
+  function scoreText(t) {
+    return t < 6800 ? "not scored yet" : t < 7900 ? "pass 1" : t < 9300 ? "draft. weakest: tests"
+      : t < 10000 ? "pass 2" : t < 10250 ? "ready for review" : t < 10800 ? "pass 3" : "95% twice, so it stops";
+  }
+  var logKey = "";
+  function drawLog(t) {
+    var seen = LOG.filter(function (l) { return l[0] <= t; }).slice(-3), last = seen[seen.length - 1];
+    var typed = last ? Math.floor((t - last[0]) / 14) : 0, key = seen.length + ":" + (last ? last[0] : 0) + ":" + Math.min(typed, last ? last[2].length : 0);
+    if (key === logKey) return;
+    logKey = key; log.textContent = "";
+    seen.forEach(function (l) {
+      var p = document.createElement("p"), b = document.createElement("b");
+      b.textContent = l[1] < 0 ? "superhuman" : names[l[1]];
+      p.appendChild(b); p.appendChild(document.createTextNode(l === last ? l[2].slice(0, typed) : l[2]));
+      log.appendChild(p);
+    });
+  }
+  function draw(t) {
+    lanes.forEach(function (l, i) {
+      var s = PH[i][1], e = PH[i][2], fixing = i === 3 && t >= FIX[0] && t < FIX[1], on = (t >= s && t < e) || fixing;
+      cls(l, "on", on); cls(l, "wait", t < s);
+      txt(l.querySelector("span"), fixing ? "adding the missing test" : on ? DOING[i] : t < s ? ROLE[i] : DONE[i]);
+      l.style.setProperty("--p", unit((t - s) / (e - s)).toFixed(3));
+    });
+    var v = score(t);
+    txt(pct, t < 6800 ? "–" : Math.round(v) + "%"); txt(status, scoreText(t));
+    meter.style.setProperty("--p", (v / 100).toFixed(3));
+    cls(desc, "hid", t < AT.desc); cls(review, "hid", t < AT.review);
+    cls(ok, "hid", t < AT.wait); cls(ok, "pend", t < AT.merged); cls(ok, "land", t >= AT.merged);
+    txt(ok, t < AT.merged ? "Open. Waiting for a maintainer" : okText);
+    cls(row, "hid", t < AT.row); cls(row, "land", t >= AT.row);
+    fill.style.setProperty("--p", (t / END).toFixed(4));
+    marks.forEach(function (m, i) { cls(m, "cur", t >= PH[i][1] && (t < PH[i][2] || i === PH.length - 1)); });
+    drawLog(t);
+  }
+
+  var t = 0, playing = false, last = 0;
+  function label() { txt(btn, playing ? "Pause" : t >= END ? "Replay" : "Play"); cls(board, "playing", playing); }
+  function frame(now) {
+    if (!playing) return;
+    t = Math.min(END, t + Math.min(100, now - last)); last = now;
+    draw(t);
+    if (t >= END) { playing = false; label(); return; }
+    requestAnimationFrame(frame);
+  }
+  function play() { if (t >= END) t = 0; playing = true; last = performance.now(); label(); requestAnimationFrame(frame); }
+  btn.addEventListener("click", function () { if (playing) { playing = false; label(); } else play(); });
+  track.addEventListener("click", function (ev) {
+    var r = track.getBoundingClientRect();
+    t = unit((ev.clientX - r.left) / r.width) * END; draw(t); label();
+  });
+
+  board.classList.add("run"); draw(0); label();
+  if (!("IntersectionObserver" in window)) return play();
+  var io = new IntersectionObserver(function (es) {
+    if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); play(); }
+  }, { threshold: 0.2 });
+  io.observe(board);
 })();
 </script>
 
